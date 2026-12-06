@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.namatsuri.visualclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "AbstractContainerScreenMixin",
+    "ContainerScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

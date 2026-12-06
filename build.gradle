@@ -1,0 +1,57 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = project.property('mod_version')
+group = 'com.namatsuri.visualclient'
+
+base {
+    archivesName = 'namatsuri_visual_client'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.property('neo_version')
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        namatsuri_visual_client {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+        minecraft_version      : project.property('minecraft_version'),
+        minecraft_version_range: project.property('minecraft_version_range'),
+        neo_version            : project.property('neo_version'),
+        neo_version_range      : project.property('neo_version_range'),
+        loader_version_range   : project.property('loader_version_range'),
+        mod_version            : project.property('mod_version'),
+        mod_license            : project.property('mod_license'),
+        mod_authors            : project.property('mod_authors')
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into layout.buildDirectory.dir("generated/sources/modMetadata")
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+dependencies {
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
